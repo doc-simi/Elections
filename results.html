@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Election Results</title>
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <style>
+      .results-wrap {
+        display: grid;
+        gap: 18px;
+      }
+
+      .result-card {
+        background: #fff;
+        border: 1px solid #c7d5e3;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .result-card-head {
+        padding: 14px 16px;
+        background: linear-gradient(180deg, #f7fbff, #edf4fb);
+        border-bottom: 1px solid #c7d5e3;
+      }
+
+      .result-card-head h3 {
+        margin: 0;
+        color: #063b63;
+        font-size: 18px;
+      }
+
+      .result-list {
+        padding: 14px 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .result-item {
+        padding: 12px;
+        border: 1px solid #dbe5ef;
+        border-radius: 12px;
+        background: #f9fbfe;
+      }
+
+      .result-item strong {
+        display: block;
+        color: #1f3347;
+        margin-bottom: 4px;
+      }
+
+      .result-item p {
+        margin: 0;
+        color: #5c7188;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .leader {
+        border-color: #1d5f95;
+        background: #eaf3fb;
+      }
+
+      .loading,
+      .empty-state,
+      .error-state {
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+
+      .loading {
+        background: #eef4fa;
+        color: #1d5f95;
+      }
+
+      .empty-state {
+        background: #f8fbff;
+        color: #5c7188;
+      }
+
+      .error-state {
+        background: #f6d7da;
+        color: #8f2431;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-shell">
+      <header>
+        <div class="mobile-header">
+          <div class="brand-row">
+            <div class="crest"></div>
+            <div class="brand-copy">
+              <h1>Redeemer's University</h1>
+              <p>Election Results</p>
+            </div>
+          </div>
+        </div>
+        <div class="menu-bar">Results</div>
+      </header>
+
+      <main class="page">
+        <section class="card">
+          <div class="card-head">
+            <h2>Live Results</h2>
+            <p>Vote totals shown in a readable format by position.</p>
+          </div>
+
+          <div class="card-body">
+            <div id="resultsContainer" class="results-wrap">
+              <div class="loading">Loading results...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">© 2026 Redeemer's University Election</footer>
+    </div>
+
+    <script>
+      async function loadResults() {
+        const container = document.getElementById("resultsContainer");
+
+        try {
+          const response = await fetch("/results");
+          if (!response.ok) {
+            throw new Error("Could not fetch results");
+          }
+
+          const data = await response.json();
+          container.innerHTML = "";
+
+          const positions = Object.keys(data);
+
+          if (!positions.length) {
+            container.innerHTML = `
+              <div class="empty-state">No results available yet.</div>
+            `;
+            return;
+          }
+
+          positions.forEach((position) => {
+            const candidates = data[position];
+            const highestVote = Math.max(
+              ...candidates.map((c) => c.vote_count),
+            );
+
+            const card = document.createElement("section");
+            card.className = "result-card";
+
+            const head = document.createElement("div");
+            head.className = "result-card-head";
+            head.innerHTML = `<h3>${position}</h3>`;
+
+            const list = document.createElement("div");
+            list.className = "result-list";
+
+            candidates.forEach((candidate) => {
+              const isLeader =
+                candidate.vote_count === highestVote && highestVote > 0;
+
+              const item = document.createElement("div");
+              item.className = `result-item${isLeader ? " leader" : ""}`;
+
+              item.innerHTML = `
+                <strong>${candidate.name}</strong>
+                <p>
+                  ${candidate.name} currently has
+                  <strong>${candidate.vote_count}</strong>
+                  vote${candidate.vote_count === 1 ? "" : "s"}.
+                  ${isLeader ? " This candidate is currently leading." : ""}
+                </p>
+              `;
+
+              list.appendChild(item);
+            });
+
+            card.appendChild(head);
+            card.appendChild(list);
+            container.appendChild(card);
+          });
+        } catch (error) {
+          container.innerHTML = `
+            <div class="error-state">Unable to load results right now.</div>
+          `;
+        }
+      }
+
+      loadResults();
+    </script>
+  </body>
+</html>

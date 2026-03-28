@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vote</title>
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <div class="mobile-shell">
+      <header>
+        <div class="mobile-header">
+          <div class="brand-row">
+            <div class="crest"></div>
+            <div class="brand-copy">
+              <h1>Redeemer's University</h1>
+              <p>Election Portal</p>
+            </div>
+          </div>
+        </div>
+        <div class="menu-bar">Voting</div>
+      </header>
+
+      <main class="page">
+        <section class="card">
+          <div class="card-head">
+            <h2>Ballot</h2>
+            <p>Select one candidate per position</p>
+            <div class="top-pill">12 Minutes Left</div>
+          </div>
+
+          <div class="card-body">
+            <a href="/logout" class="btn btn-light" style="margin-bottom: 16px"
+              >Logout</a
+            >
+
+            <form action="/vote" method="POST" class="vote-form">
+              <!-- PRESIDENT -->
+              <section class="position-block">
+                <h3 class="section-title">President</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="president" value="1" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Adeniji Mololuwa"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Adeniji Mololuwa</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="president" value="2" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Asaolu Mosimiloluwa"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Asaolu Mosimiloluwa</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="president" value="3" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Eseyin Daniel"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Eseyin Daniel</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- VICE PRESIDENT -->
+              <section class="position-block">
+                <h3 class="section-title">Vice President</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input
+                      type="radio"
+                      name="vice_president"
+                      value="4"
+                      required
+                    />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Adebesin Ayoboyede"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Adebesin Ayoboyede</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="vice_president" value="5" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Ademola Oluwabori"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Ademola Oluwabori</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="vice_president" value="6" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Omotunwase Rejoice"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Omotunwase Rejoice</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- SECRETARY -->
+              <section class="position-block">
+                <h3 class="section-title">Secretary</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="secretary" value="7" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Ekundayo Peculiar"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Ekundayo Peculiar</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="secretary" value="8" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Ogunsesan Daniel Oluwadunmomi"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Ogunsesan Daniel Oluwadunmomi</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="secretary" value="9" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Adetayo Toluwanimi"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Adetayo Toluwanimi</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- WELFARE -->
+              <section class="position-block">
+                <h3 class="section-title">Welfare Officer</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="welfare" value="10" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Abioye Ewaoluwa"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Abioye Ewaoluwa</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="welfare" value="11" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Abayomi Adedoyin"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Abayomi Adedoyin</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="welfare" value="12" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Ilesanmi Ruth"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Ilesanmi Ruth</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- TREASURER -->
+              <section class="position-block">
+                <h3 class="section-title">Treasurer</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="treasurer" value="13" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Arowoogun Opemipo"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Arowoogun Opemipo</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="treasurer" value="14" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Samuel James"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Samuel James</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="treasurer" value="15" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Emmanuel Okechukwu"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Emmanuel Okechukwu</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- FINANCIAL SECRETARY -->
+              <section class="position-block">
+                <h3 class="section-title">Financial Secretary</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input
+                      type="radio"
+                      name="financial_secretary"
+                      value="16"
+                      required
+                    />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Owoeye Ayomide"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Owoeye Ayomide</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="financial_secretary" value="17" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Divine Okechukwu"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Divine Okechukwu</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="financial_secretary" value="18" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Majekodunmi Favour"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Majekodunmi Favour</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- PROJECT COORDINATOR -->
+              <section class="position-block">
+                <h3 class="section-title">Project Coordinator</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input
+                      type="radio"
+                      name="project_coordinator"
+                      value="19"
+                      required
+                    />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Akinya Jemima"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Akinya Jemima</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="project_coordinator" value="20" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Oladele Sharon"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Oladele Sharon</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="project_coordinator" value="21" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Peter Godbless Uwem"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Peter Godbless Uwem</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- EVENTS COORDINATOR -->
+              <section class="position-block">
+                <h3 class="section-title">Events Coordinator</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input
+                      type="radio"
+                      name="events_coordinator"
+                      value="22"
+                      required
+                    />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Adeniran Samuel"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Adeniran Samuel</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="events_coordinator" value="23" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Oso Daniel"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Oso Daniel</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="events_coordinator" value="24" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Owolabi Esther Motunrayo"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Owolabi Esther Motunrayo</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- TRANSPORT -->
+              <section class="position-block">
+                <h3 class="section-title">Transportation & Logistics</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="transport" value="25" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Ahamefule Excellence"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Ahamefule Excellence</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="transport" value="26" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Omotunwase Rejoice"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Omotunwase Rejoice</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="transport" value="27" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Gbagba Opeyemi"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Gbagba Opeyemi</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- PRO -->
+              <section class="position-block">
+                <h3 class="section-title">Public Relations Officer</h3>
+                <div class="candidate-grid">
+                  <label class="candidate-option">
+                    <input type="radio" name="pro" value="28" required />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Adeleke David"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Adeleke David</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="pro" value="29" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Oluseye Olubukola"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Oluseye Olubukola</strong>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="candidate-option">
+                    <input type="radio" name="pro" value="30" />
+                    <span class="candidate-card">
+                      <span class="candidate-image-panel">
+                        <img
+                          src="/src/media/profile.jpg"
+                          class="candidate-photo"
+                          alt="Akinyemi Princess"
+                        />
+                      </span>
+                      <span class="candidate-details-panel">
+                        <strong>Akinyemi Princess</strong>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <div class="stack">
+                <button type="submit" class="btn btn-primary">
+                  Submit Vote
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">© 2026 Redeemer's University Election</footer>
+    </div>
+  </body>
+</html>

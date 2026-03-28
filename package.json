@@ -1,0 +1,29 @@
+{
+  "name": "fyb-election",
+  "version": "1.0.0",
+  "description": "This is to aid the election of the graduating class",
+  "license": "ISC",
+  "author": "ICT",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "parcel *.html",
+    "build": "parcel build *.html --no-optimize",
+    "sass": "sass src/sass/main.scss src/css/main.css --watch"
+  },
+  "devDependencies": {
+    "@parcel/transformer-sass": "^2.15.4",
+    "core-js": "^3.45.0",
+    "parcel": "^2.15.4",
+    "sass": "^1.90.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "dotenv-expand": "^11.0.7",
+    "express": "^5.1.0",
+    "express-session": "^1.19.0",
+    "node-fetch": "^2.7.0",
+    "sqlite3": "^6.0.1"
+  }
+}

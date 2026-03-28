@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login</title>
+    <link rel="stylesheet" href="src/css/main.css" />
+  </head>
+  <body>
+    <div class="mobile-shell">
+      <header>
+        <div class="mobile-header">
+          <div class="brand-row">
+            <div class="crest"></div>
+            <div class="brand-copy">
+              <h1>Redeemer's University</h1>
+              <p>Graduating Class Election Portal</p>
+            </div>
+          </div>
+        </div>
+        <div class="menu-bar">Home</div>
+        <div class="hero"></div>
+      </header>
+
+      <main class="page">
+        <section class="card">
+          <div class="card-head">
+            <h2>Before You Start Voting</h2>
+            <p>Please read these instructions carefully before signing in.</p>
+          </div>
+
+          <div class="card-body">
+            <p class="notice">
+              This election portal is for authorized graduating class voters
+              only. Once you begin voting, your session is time-limited.
+            </p>
+
+            <div class="status success">
+              You will have only <strong>12 minutes</strong> to complete and
+              submit your ballot after you start voting.
+            </div>
+
+            <div class="summary-box">
+              <div style="margin-bottom: 8px">
+                <strong>1.</strong> Your <strong>matric number</strong> is your
+                username.
+              </div>
+              <div style="margin-bottom: 8px">
+                <strong>2.</strong> Your
+                <strong>parent's phone number</strong> is your password.
+              </div>
+              <div style="margin-bottom: 8px">
+                <strong>3.</strong> Once you sign in and begin voting, your
+                session will close after <strong>12 minutes</strong>.
+              </div>
+              <div style="margin-bottom: 8px">
+                <strong>4.</strong> Select one candidate for each position
+                carefully.
+              </div>
+              <div>
+                <strong>5.</strong> Once your vote is submitted, you will not be
+                able to vote again.
+              </div>
+            </div>
+
+            <form action="/login" method="POST">
+              <div class="field">
+                <label class="label" for="username">Matric Number</label>
+                <input
+                  name="matric_no"
+                  class="input"
+                  id="username"
+                  type="text"
+                  placeholder="Enter your matric number"
+                />
+              </div>
+
+              <div class="field">
+                <label class="label" for="password"
+                  >Parent's Phone Number</label
+                >
+                <input
+                  name="password"
+                  class="input"
+                  id="password"
+                  type="password"
+                  placeholder="Enter parent's phone number"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Start Voting
+              </button>
+            </form>
+
+            <div class="links">
+              <a href="already-voted.html">Preview already voted state</a>
+              <a href="success.html">Preview success page</a>
+              <a href="/vote">Preview vote page</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Copyright © 2026 Redeemer's University Graduating Class Election.
+      </footer>
+    </div>
+    <script src="src/js/app.js"></script>
+  </body>
+</html>
