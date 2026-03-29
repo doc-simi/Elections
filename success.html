@@ -36,7 +36,7 @@
             <div class="meta-grid">
               <div class="meta">
                 <small>Voter ID</small>
-                <strong>RU/24/0981</strong>
+                <strong><span id="voterId"></span></strong>
               </div>
               <div class="meta">
                 <small>Status</small>
@@ -48,7 +48,9 @@
               </div>
               <div class="meta">
                 <small>Submitted</small>
-                <strong>28 Mar 2026</strong>
+                <strong>
+                  <span id="submitDate"></span>
+                </strong>
               </div>
             </div>
 
@@ -62,6 +64,15 @@
         Copyright © 2026 Redeemer's University Graduating Class Election.
       </footer>
     </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+
+      const matric = params.get("matric");
+      const date = params.get("date");
+
+      document.getElementById("voterId").textContent = matric || "N/A";
+      document.getElementById("submitDate").textContent = date || "N/A";
+    </script>
     <script src="src/js/app.js"></script>
   </body>
 </html>

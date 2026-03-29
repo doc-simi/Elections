@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <div class="mobile-shell">
+      <header>
+        <div class="mobile-header">
+          <div class="brand-row">
+            <div class="crest"></div>
+            <div class="brand-copy">
+              <h1>Redeemer's University</h1>
+              <p>Admin Portal</p>
+            </div>
+          </div>
+        </div>
+        <div class="menu-bar">Admin Login</div>
+      </header>
+
+      <main class="page">
+        <section class="card">
+          <div class="card-head">
+            <h2>Admin Login</h2>
+            <p>Authorized personnel only</p>
+          </div>
+
+          <div class="card-body">
+            <form action="/admin-login" method="POST">
+              <div class="field">
+                <label class="label">Username</label>
+                <input
+                  class="input"
+                  type="text"
+                  name="username"
+                  placeholder="Enter admin username"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label class="label">Password</label>
+                <input
+                  class="input"
+                  type="password"
+                  name="password"
+                  placeholder="Enter admin password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">© 2026 Redeemer's University Election</footer>
+    </div>
+  </body>
+</html>

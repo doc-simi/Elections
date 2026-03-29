@@ -26,7 +26,8 @@
           <div class="card-head">
             <h2>Ballot</h2>
             <p>Select one candidate per position</p>
-            <div class="top-pill">12 Minutes Left</div>
+            <p id="voterIdText">Voter ID: Loading...</p>
+            <div class="top-pill" id="voteTimer">12:00</div>
           </div>
 
           <div class="card-body">
@@ -40,7 +41,7 @@
                 <h3 class="section-title">President</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="president" value="1" required />
+                    <input type="radio" name="president" value="1" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -94,12 +95,7 @@
                 <h3 class="section-title">Vice President</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input
-                      type="radio"
-                      name="vice_president"
-                      value="4"
-                      required
-                    />
+                    <input type="radio" name="vice_president" value="4" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -153,7 +149,7 @@
                 <h3 class="section-title">Secretary</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="secretary" value="7" required />
+                    <input type="radio" name="secretary" value="7" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -207,7 +203,7 @@
                 <h3 class="section-title">Welfare Officer</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="welfare" value="10" required />
+                    <input type="radio" name="welfare" value="10" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -261,7 +257,7 @@
                 <h3 class="section-title">Treasurer</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="treasurer" value="13" required />
+                    <input type="radio" name="treasurer" value="13" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -315,12 +311,7 @@
                 <h3 class="section-title">Financial Secretary</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input
-                      type="radio"
-                      name="financial_secretary"
-                      value="16"
-                      required
-                    />
+                    <input type="radio" name="financial_secretary" value="16" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -374,12 +365,7 @@
                 <h3 class="section-title">Project Coordinator</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input
-                      type="radio"
-                      name="project_coordinator"
-                      value="19"
-                      required
-                    />
+                    <input type="radio" name="project_coordinator" value="19" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -433,12 +419,7 @@
                 <h3 class="section-title">Events Coordinator</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input
-                      type="radio"
-                      name="events_coordinator"
-                      value="22"
-                      required
-                    />
+                    <input type="radio" name="events_coordinator" value="22" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -492,7 +473,7 @@
                 <h3 class="section-title">Transportation & Logistics</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="transport" value="25" required />
+                    <input type="radio" name="transport" value="25" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -546,7 +527,7 @@
                 <h3 class="section-title">Public Relations Officer</h3>
                 <div class="candidate-grid">
                   <label class="candidate-option">
-                    <input type="radio" name="pro" value="28" required />
+                    <input type="radio" name="pro" value="28" />
                     <span class="candidate-card">
                       <span class="candidate-image-panel">
                         <img
@@ -595,6 +576,15 @@
                 </div>
               </section>
 
+              <div
+                id="voteError"
+                class="status error"
+                style="display: none; margin-bottom: 12px"
+              >
+                Please select one candidate for every position before
+                submitting.
+              </div>
+
               <div class="stack">
                 <button type="submit" class="btn btn-primary">
                   Submit Vote
@@ -607,5 +597,99 @@
 
       <footer class="footer">© 2026 Redeemer's University Election</footer>
     </div>
+
+    <script>
+      async function loadVoterId() {
+        try {
+          const response = await fetch("/me");
+          if (!response.ok) return;
+
+          const data = await response.json();
+          document.getElementById("voterIdText").textContent =
+            `Voter ID: ${data.matric_no}`;
+        } catch (error) {
+          console.error("Could not load voter ID");
+        }
+      }
+
+      loadVoterId();
+    </script>
+
+    <script>
+      const voteForm = document.querySelector(".vote-form");
+      const voteError = document.getElementById("voteError");
+
+      voteForm.addEventListener("submit", function (e) {
+        const requiredGroups = [
+          "president",
+          "vice_president",
+          "secretary",
+          "welfare",
+          "treasurer",
+          "financial_secretary",
+          "project_coordinator",
+          "events_coordinator",
+          "transport",
+          "pro",
+        ];
+
+        const missing = requiredGroups.some((groupName) => {
+          return !document.querySelector(`input[name="${groupName}"]:checked`);
+        });
+
+        if (missing) {
+          e.preventDefault();
+          voteError.style.display = "block";
+          voteError.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        voteError.style.display = "none";
+      });
+    </script>
+
+    <script>
+      async function startVoteTimer() {
+        try {
+          const response = await fetch("/vote-time");
+          const data = await response.json();
+
+          if (data.expired) {
+            alert("Your voting session has expired.");
+            window.location.href = "/index";
+            return;
+          }
+
+          let remaining = Math.floor(data.remaining / 1000);
+          const timerEl = document.getElementById("voteTimer");
+
+          function formatTime(seconds) {
+            const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+            const secs = String(seconds % 60).padStart(2, "0");
+            return `${mins}:${secs}`;
+          }
+
+          timerEl.textContent = formatTime(remaining);
+
+          const interval = setInterval(() => {
+            remaining--;
+
+            if (remaining <= 0) {
+              clearInterval(interval);
+              timerEl.textContent = "00:00";
+              alert("Time is up. Your voting session has expired.");
+              window.location.href = "/index";
+              return;
+            }
+
+            timerEl.textContent = formatTime(remaining);
+          }, 1000);
+        } catch (error) {
+          console.error("Timer error:", error);
+        }
+      }
+
+      startVoteTimer();
+    </script>
   </body>
 </html>

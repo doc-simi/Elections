@@ -6,82 +6,62 @@
     <title>Election Results</title>
     <link rel="stylesheet" href="/src/css/main.css" />
     <style>
-      .results-wrap {
-        display: grid;
-        gap: 18px;
+      .results-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f3347;
+        margin-bottom: 24px;
       }
 
-      .result-card {
+      .result-section {
+        margin-bottom: 24px;
+      }
+
+      .result-position-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f3347;
+        margin: 0 0 10px;
+      }
+
+      .result-box {
+        border: 1px solid #1f3347;
+        border-radius: 4px;
         background: #fff;
-        border: 1px solid #c7d5e3;
-        border-radius: 16px;
         overflow: hidden;
       }
 
-      .result-card-head {
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
         padding: 14px 16px;
-        background: linear-gradient(180deg, #f7fbff, #edf4fb);
-        border-bottom: 1px solid #c7d5e3;
+        border-bottom: 1px solid #d9d9d9;
       }
 
-      .result-card-head h3 {
-        margin: 0;
-        color: #063b63;
-        font-size: 18px;
+      .result-row:last-child {
+        border-bottom: none;
       }
 
-      .result-list {
-        padding: 14px 16px;
-        display: grid;
-        gap: 12px;
-      }
-
-      .result-item {
-        padding: 12px;
-        border: 1px solid #dbe5ef;
-        border-radius: 12px;
-        background: #f9fbfe;
-      }
-
-      .result-item strong {
-        display: block;
+      .candidate-name {
+        font-size: 15px;
         color: #1f3347;
-        margin-bottom: 4px;
+        font-weight: 500;
       }
 
-      .result-item p {
-        margin: 0;
-        color: #5c7188;
+      .candidate-votes {
+        font-size: 15px;
+        color: #1f3347;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .loading-text,
+      .error-text {
         font-size: 14px;
-        line-height: 1.5;
-      }
-
-      .leader {
-        border-color: #1d5f95;
-        background: #eaf3fb;
-      }
-
-      .loading,
-      .empty-state,
-      .error-state {
-        padding: 16px;
-        border-radius: 12px;
-        font-size: 14px;
-      }
-
-      .loading {
-        background: #eef4fa;
-        color: #1d5f95;
-      }
-
-      .empty-state {
-        background: #f8fbff;
         color: #5c7188;
-      }
-
-      .error-state {
-        background: #f6d7da;
-        color: #8f2431;
       }
     </style>
   </head>
@@ -101,15 +81,17 @@
       </header>
 
       <main class="page">
+        <a
+          href="/admin-logout"
+          class="btn btn-light"
+          style="margin-bottom: 16px"
+          >Logout</a
+        >
         <section class="card">
-          <div class="card-head">
-            <h2>Live Results</h2>
-            <p>Vote totals shown in a readable format by position.</p>
-          </div>
-
           <div class="card-body">
-            <div id="resultsContainer" class="results-wrap">
-              <div class="loading">Loading results...</div>
+            <h2 class="results-title">Election Results</h2>
+            <div id="resultsContainer">
+              <p class="loading-text">Loading results...</p>
             </div>
           </div>
         </section>
@@ -123,67 +105,40 @@
         const container = document.getElementById("resultsContainer");
 
         try {
-          const response = await fetch("/results");
-          if (!response.ok) {
-            throw new Error("Could not fetch results");
-          }
-
+          const response = await fetch("/api/results");
           const data = await response.json();
+
           container.innerHTML = "";
 
-          const positions = Object.keys(data);
+          for (const position in data) {
+            const section = document.createElement("section");
+            section.className = "result-section";
 
-          if (!positions.length) {
-            container.innerHTML = `
-              <div class="empty-state">No results available yet.</div>
-            `;
-            return;
-          }
+            const title = document.createElement("h3");
+            title.className = "result-position-title";
+            title.textContent = position;
 
-          positions.forEach((position) => {
-            const candidates = data[position];
-            const highestVote = Math.max(
-              ...candidates.map((c) => c.vote_count),
-            );
+            const box = document.createElement("div");
+            box.className = "result-box";
 
-            const card = document.createElement("section");
-            card.className = "result-card";
+            data[position].forEach((candidate) => {
+              const row = document.createElement("div");
+              row.className = "result-row";
 
-            const head = document.createElement("div");
-            head.className = "result-card-head";
-            head.innerHTML = `<h3>${position}</h3>`;
-
-            const list = document.createElement("div");
-            list.className = "result-list";
-
-            candidates.forEach((candidate) => {
-              const isLeader =
-                candidate.vote_count === highestVote && highestVote > 0;
-
-              const item = document.createElement("div");
-              item.className = `result-item${isLeader ? " leader" : ""}`;
-
-              item.innerHTML = `
-                <strong>${candidate.name}</strong>
-                <p>
-                  ${candidate.name} currently has
-                  <strong>${candidate.vote_count}</strong>
-                  vote${candidate.vote_count === 1 ? "" : "s"}.
-                  ${isLeader ? " This candidate is currently leading." : ""}
-                </p>
+              row.innerHTML = `
+                <span class="candidate-name">${candidate.name}</span>
+                <span class="candidate-votes">${candidate.vote_count} votes</span>
               `;
 
-              list.appendChild(item);
+              box.appendChild(row);
             });
 
-            card.appendChild(head);
-            card.appendChild(list);
-            container.appendChild(card);
-          });
+            section.appendChild(title);
+            section.appendChild(box);
+            container.appendChild(section);
+          }
         } catch (error) {
-          container.innerHTML = `
-            <div class="error-state">Unable to load results right now.</div>
-          `;
+          container.innerHTML = `<p class="error-text">Unable to load results.</p>`;
         }
       }
 
